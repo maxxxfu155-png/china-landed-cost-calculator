@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FactorySide — Free China Import Hidden-Fee &amp; Landed Cost Calculator</title>
+<meta name="description" content="Calculate your TRUE landed cost importing from China in 60 seconds. Uncover hidden EXW/FOB/DDP fees, Section 301 tariffs, freight surcharges &amp; margin traps before paying a deposit.">
+<style>
+  :root {
+    --navy: #0f2942; --navy-light: #1e4d7b; --amber: #f59e0b; --amber-dark: #d97706;
+    --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --danger: #dc2626; --ok: #059669; --warn-bg: #fffbeb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  header { background: linear-gradient(135deg, #0b1f33 0%, #163b60 100%); color: #fff; padding: 36px 20px 44px; }
+  .container { max-width: 1120px; margin: 0 auto; }
+  .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+  .brand { font-size: 18px; font-weight: 800; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+  .brand span.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); display: inline-block; }
+  .pill { background: rgba(245,158,11,0.18); border: 1px solid var(--amber); color: #fcd34d; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.6px; }
+  header h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.18; font-weight: 800; max-width: 780px; margin-bottom: 12px; }
+  header p.sub { color: #cbd5e1; font-size: 16px; max-width: 720px; }
+  main { max-width: 1120px; margin: -24px auto 60px; padding: 0 20px; }
+  .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 10px 25px -5px rgba(15, 41, 66, 0.08); padding: 26px; }
+  .card h2 { font-size: 17px; color: var(--navy); margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 520px) { .field-grid { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12.5px; font-weight: 600; color: #334155; }
+  .field input, .field select { padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 15px; font-weight: 600; color: #0044cc; background: #f8fbff; transition: border-color 0.15s; }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--navy-light); background: #fff; }
+  .section-lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin: 20px 0 10px; border-top: 1px solid var(--border); padding-top: 16px; }
+  .check-list { display: flex; flex-direction: column; gap: 9px; }
+  .check-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fafcff; cursor: pointer; font-size: 13.5px; }
+  .check-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--navy); cursor: pointer; }
+  .check-left { display: flex; align-items: center; gap: 10px; }
+  .check-cost { font-weight: 700; color: var(--navy); font-size: 13px; white-space: nowrap; }
+  .hero-result { background: linear-gradient(135deg, #0f2942 0%, #173a5e 100%); color: #fff; border-radius: 12px; padding: 22px; margin-bottom: 18px; }
+  .compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .metric-box { background: rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 14px; }
+  .metric-box .lbl { font-size: 11.5px; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.5px; }
+  .metric-box .val { font-size: 26px; font-weight: 800; margin-top: 2px; }
+  .metric-box .val.highlight { color: #fcd34d; }
+  .shock-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(220, 38, 38, 0.25); border: 1px solid #f87171; color: #fecaca; font-weight: 700; font-size: 13px; padding: 7px 12px; border-radius: 8px; width: 100%; justify-content: center; }
+  .shock-badge.moderate { background: rgba(245, 158, 11, 0.25); border-color: #fbbf24; color: #fef3c7; }
+  .shock-badge.low { background: rgba(16, 185, 129, 0.25); border-color: #34d399; color: #d1fae5; }
+  .bar-wrap { height: 14px; border-radius: 999px; overflow: hidden; display: flex; background: #e2e8f0; margin: 12px 0 10px; }
+  .seg-goods { background: #1e4d7b; } .seg-log { background: #f59e0b; } .seg-duty { background: #dc2626; } .seg-buf { background: #64748b; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #334155; margin-bottom: 16px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .breakdown { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 16px; }
+  .breakdown td { padding: 7px 4px; border-bottom: 1px solid #f1f5f9; }
+  .breakdown td:last-child { text-align: right; font-weight: 700; }
+  .breakdown tr.tot td { border-top: 2px solid var(--navy); border-bottom: none; font-weight: 800; font-size: 14.5px; color: var(--navy); padding-top: 10px; }
+  .margin-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .m-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+  .m-card .ml { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .m-card .mv { font-size: 17px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .m-card.bad .mv { color: var(--danger); } .m-card.good .mv { color: var(--ok); }
+  .alert-box { background: var(--warn-bg); border-left: 4px solid var(--amber-dark); padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 13px; color: #78350f; margin-bottom: 18px; }
+  .cta-card { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid var(--amber); border-radius: 12px; padding: 20px; }
+  .cta-card h3 { font-size: 16px; color: #78350f; margin-bottom: 6px; }
+  .cta-card p { font-size: 13.5px; color: #92400e; margin-bottom: 12px; }
+  .cta-card ul { font-size: 13px; color: #78350f; margin: 0 0 14px 18px; }
+  .cta-card li { margin-bottom: 4px; }
+  .cta-btn { display: block; width: 100%; text-align: center; text-decoration: none; background: var(--navy); color: #fff; font-weight: 800; font-size: 15px; padding: 13px 18px; border-radius: 9px; transition: transform 0.12s, background 0.15s; }
+  .cta-btn:hover { background: var(--navy-light); transform: translateY(-1px); }
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 24px 16px 40px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="brand-row">
+      <div class="brand"><span class="dot"></span> FACTORYSIDE</div>
+      <span class="pill">FREE IMPORTER AUDIT TOOL · 2026 EDITION</span>
+    </div>
+    <h1>Does Your China Factory Quote Actually Leave You Profitable?</h1>
+    <p class="sub">Most importers discover too late that a factory quote is only 60%–70% of true landed cost. Audit hidden EXW/FOB/DDP fees, stacked Section 301 tariffs, and real net margin in 30 seconds.</p>
+  </div>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h2>1. Enter Your Supplier Quote</h2>
+      <div class="field-grid">
+        <div class="field"><label>Factory Unit Price (USD)</label><input type="number" id="unitPrice" value="7.80" step="0.10" min="0.01"></div>
+        <div class="field"><label>Order Quantity (Units)</label><input type="number" id="qty" value="2000" step="100" min="1"></div>
+        <div class="field"><label>Quoted Incoterm</label>
+          <select id="incoterm">
+            <option value="EXW" selected>EXW (Ex-Works — Factory Floor)</option>
+            <option value="FOB">FOB (Free On Board — China Port)</option>
+            <option value="CIF">CIF (Cost Insurance Freight)</option>
+            <option value="DDP">DDP ("All-In" Door-to-Door)</option>
+          </select>
+        </div>
+        <div class="field"><label>Est. Ocean / Air Base Freight (USD)</label><input type="number" id="freight" value="1850" step="50" min="0"></div>
+        <div class="field"><label>Base HTS Import Duty (%)</label><input type="number" id="baseDuty" value="6.5" step="0.5" min="0"></div>
+        <div class="field"><label>Stacked Tariff (Sec 301 / Add-on %)</label><input type="number" id="sec301" value="25.0" step="0.5" min="0"></div>
+        <div class="field"><label>Target Selling Price (USD)</label><input type="number" id="sellPrice" value="29.99" step="0.50" min="0"></div>
+        <div class="field"><label>Platform / Ads / Fulfillment Fees (%)</label><input type="number" id="sellFeePct" value="30" step="1" min="0" max="90"></div>
+      </div>
+      <div class="section-lbl">2. Toggle Commonly Missed Hidden Fees (Uncheck If Truly Included)</div>
+      <div class="check-list">
+        <label class="check-item"><span class="check-left"><input type="checkbox" id="chkOrigin" checked> China Origin Trucking + Export Customs / THC (EXW)</span><span class="check-cost" id="lblOrigin">$1,070</span></label>
+        <label class="check-item"><span class="check-left"><input type="checkbox" id="chkSurcharge" checked> Freight Surcharges (BAF Fuel, PSS, Vol. Wt Risk)</span><span class="check-cost" id="lblSurcharge">$420</span></label>
+        <label class="check-item"><span class="check-left"><input type="checkbox" id="chkDest" checked> Destination Port DTHC, Customs Broker, ISF &amp; Delivery</span><span class="check-cost" id="lblDest">$1,180</span></label>
+        <label class="check-item"><span class="check-left"><input type="checkbox" id="chkQC" checked> Independent Pre-Shipment QC Inspection (1 Man-Day)</span><span class="check-cost">$320</span></label>
+        <label class="check-item"><span class="check-left"><input type="checkbox" id="chkBank" checked> Bank SWIFT Wire ($45) + 1.5% FX Spread + Cargo Insurance</span><span class="check-cost" id="lblBank">$375</span></label>
+        <label class="check-item"><span class="check-left"><input type="checkbox" id="chkBuffer" checked> 6% Safety Contingency Buffer (Demurrage / Exam / Delays)</span><span class="check-cost" id="lblBuffer">$1,500</span></label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Live Hidden-Fee Audit Result</h2>
+      <div class="hero-result">
+        <div class="compare-row">
+          <div class="metric-box"><div class="lbl">Quoted Factory Unit</div><div class="val" id="resQuoted">$7.80</div></div>
+          <div class="metric-box"><div class="lbl">True Landed Unit Cost</div><div class="val highlight" id="resLanded">$13.68</div></div>
+        </div>
+        <div class="shock-badge" id="shockBadge">⚠ +75.4% HIDDEN COST ABOVE FACTORY QUOTE</div>
+      </div>
+      <div class="bar-wrap">
+        <div class="seg-goods" id="segGoods" style="width:58%"></div>
+        <div class="seg-log" id="segLog" style="width:18%"></div>
+        <div class="seg-duty" id="segDuty" style="width:18%"></div>
+        <div class="seg-buf" id="segBuf" style="width:6%"></div>
+      </div>
+      <div class="legend">
+        <span><i class="swatch" style="background:#1e4d7b"></i>Goods</span>
+        <span><i class="swatch" style="background:#f59e0b"></i>Logistics &amp; QC</span>
+        <span><i class="swatch" style="background:#dc2626"></i>Tariffs &amp; Duties</span>
+        <span><i class="swatch" style="background:#64748b"></i>FX &amp; Buffer</span>
+      </div>
+      <table class="breakdown">
+        <tr><td>Subtotal Goods Value</td><td id="bGoods">$15,600</td></tr>
+        <tr><td>All-In Logistics, Port &amp; QC</td><td id="bLog">$4,840</td></tr>
+        <tr><td>Customs Duties &amp; Stacked Tariffs</td><td id="bDuty">$4,914</td></tr>
+        <tr><td>SWIFT/FX, Insurance &amp; Contingency Buffer</td><td id="bBuf">$1,996</td></tr>
+        <tr class="tot"><td>Total Cash Out The Door</td><td id="bTotal">$27,350</td></tr>
+      </table>
+      <div class="margin-strip">
+        <div class="m-card" id="mProfitCard"><div class="ml">Net Profit / Unit</div><div class="mv" id="mProfit">$7.31</div></div>
+        <div class="m-card" id="mMarginCard"><div class="ml">True Net Margin</div><div class="mv" id="mMargin">24.4%</div></div>
+        <div class="m-card"><div class="ml">Break-Even Price</div><div class="mv" id="mBreakEven">$19.54</div></div>
+      </div>
+      <div class="alert-box" id="insiderTip"><strong>Factory Insider Warning:</strong> Loading tip...</div>
+      <div class="cta-card">
+        <h3>Need Multi-Supplier Comparison, 40HQ Container Math &amp; Anti-Scam Protection?</h3>
+        <p>Upgrade to the full <strong>China Factory Insider: Sourcing &amp; Landed Cost OS</strong> (6-Tab Excel + Google Sheets + Zero-Fluff Insider Playbook + Bilingual Templates).</p>
+        <ul>
+          <li>Compare 5 EXW / FOB / CIF / DDP quotes apples-to-apples automatically</li>
+          <li>20GP / 40GP / 40HQ Container Loader (with 2.58m door-height trap alert)</li>
+          <li>12-Point Anti-"Hostage Cargo" Freight Forwarder Audit Scorecard</li>
+          <li>Copy-paste Bilingual RFQ, PI 6 Protective Clauses &amp; QC Checklists</li>
+        </ul>
+        <a class="cta-btn" href="https://factoryside.gumroad.com/l/china-sourcing-landed-cost-os" target="_blank" rel="noopener">Get the Complete Sourcing OS — Use Code LAUNCH20 for $10 Off →</a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>Built by <strong>FactorySide</strong> — China Factory Insider Tools for Global Importers. Runs 100% locally in your browser (zero data stored).</footer>
+<script>
+const $ = id => document.getElementById(id);
+const fmtMoney = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtInt = n => '$' + Math.round(n).toLocaleString('en-US');
+function updateTermDefaults() {
+  const term = $('incoterm').value;
+  $('chkOrigin').checked = (term === 'EXW');
+  $('chkDest').checked = (term !== 'DDP');
+  calc();
+}
+function calc() {
+  const unitPrice = Math.max(0, parseFloat($('unitPrice').value) || 0);
+  const qty = Math.max(1, parseFloat($('qty').value) || 1);
+  const term = $('incoterm').value;
+  const baseFreight = Math.max(0, parseFloat($('freight').value) || 0);
+  const baseDutyPct = Math.max(0, parseFloat($('baseDuty').value) || 0) / 100;
+  const sec301Pct = Math.max(0, parseFloat($('sec301').value) || 0) / 100;
+  const sellPrice = Math.max(0, parseFloat($('sellPrice').value) || 0);
+  const sellFeePct = Math.max(0, Math.min(95, parseFloat($('sellFeePct').value) || 0)) / 100;
+  const goods = unitPrice * qty;
+  const originFee = $('chkOrigin').checked ? 1070 : 0;
+  const surchargeFee = $('chkSurcharge').checked ? Math.max(250, Math.round(baseFreight * 0.22)) : 0;
+  const destFee = $('chkDest').checked ? (term === 'CIF' ? 1480 : 1180) : 0;
+  const qcFee = $('chkQC').checked ? 320 : 0;
+  const actualFreight = (term === 'DDP') ? 0 : baseFreight;
+  const totalLog = originFee + actualFreight + surchargeFee + destFee + qcFee;
+  const duties = (term === 'DDP') ? 0 : goods * (baseDutyPct + sec301Pct);
+  const bankIns = $('chkBank').checked ? (45 + goods * 0.015 + goods * 1.1 * 0.004) : 0;
+  const subtotalPreBuf = goods + totalLog + duties + bankIns;
+  const buffer = $('chkBuffer').checked ? subtotalPreBuf * 0.06 : 0;
+  const totalCost = subtotalPreBuf + buffer;
+  const landedUnit = totalCost / qty;
+  const hiddenPct = unitPrice > 0 ? ((landedUnit - unitPrice) / unitPrice) * 100 : 0;
+  $('lblOrigin').textContent = fmtInt(1070);
+  $('lblSurcharge').textContent = fmtInt(Math.max(250, Math.round(baseFreight * 0.22)));
+  $('lblDest').textContent = fmtInt(term === 'CIF' ? 1480 : 1180);
+  $('lblBank').textContent = fmtInt(45 + goods * 0.015 + goods * 1.1 * 0.004);
+  $('lblBuffer').textContent = fmtInt(subtotalPreBuf * 0.06);
+  $('resQuoted').textContent = fmtMoney(unitPrice);
+  $('resLanded').textContent = fmtMoney(landedUnit);
+  const badge = $('shockBadge');
+  badge.textContent = '⚠ +' + hiddenPct.toFixed(1) + '% HIDDEN COST ABOVE FACTORY QUOTE';
+  badge.className = 'shock-badge' + (hiddenPct < 25 ? ' low' : (hiddenPct < 45 ? ' moderate' : ''));
+  const pG = totalCost > 0 ? (goods / totalCost) * 100 : 100;
+  const pL = totalCost > 0 ? (totalLog / totalCost) * 100 : 0;
+  const pD = totalCost > 0 ? (duties / totalCost) * 100 : 0;
+  const pB = Math.max(0, 100 - pG - pL - pD);
+  $('segGoods').style.width = pG + '%'; $('segLog').style.width = pL + '%';
+  $('segDuty').style.width = pD + '%'; $('segBuf').style.width = pB + '%';
+  $('bGoods').textContent = fmtInt(goods); $('bLog').textContent = fmtInt(totalLog);
+  $('bDuty').textContent = fmtInt(duties); $('bBuf').textContent = fmtInt(bankIns + buffer);
+  $('bTotal').textContent = fmtInt(totalCost);
+  const netProfit = sellPrice * (1 - sellFeePct) - landedUnit;
+  const netMargin = sellPrice > 0 ? (netProfit / sellPrice) * 100 : 0;
+  const breakEven = (1 - sellFeePct) > 0 ? landedUnit / (1 - sellFeePct) : 0;
+  $('mProfit').textContent = fmtMoney(netProfit); $('mMargin').textContent = netMargin.toFixed(1) + '%'; $('mBreakEven').textContent = fmtMoney(breakEven);
+  $('mProfitCard').className = 'm-card ' + (netProfit <= 0 ? 'bad' : 'good');
+  $('mMarginCard').className = 'm-card ' + (netMargin < 15 ? 'bad' : (netMargin >= 25 ? 'good' : ''));
+  const tips = {
+    EXW: '<strong>EXW Trap Alert:</strong> Under EXW, your quote looks cheap only because China domestic trucking ($400–$700) and export customs/THC ($350–$600) were pushed onto YOU. Always benchmark against an FOB quote before wiring a deposit.',
+    FOB: '<strong>FOB Best Practice:</strong> FOB is the cleanest baseline. Before booking ocean/air freight, cross-quote 2 China forwarders against 1 local forwarder and lock the volumetric divisor (5000 vs 6000) in writing to prevent Hostage Cargo markups.',
+    CIF: '<strong>CIF Destination Shock Warning:</strong> Low CIF rates from China factories often hide massive destination port (DTHC) kickback fees ($1,200–$1,800) billed to you before cargo release. Request FOB instead for full cost control.',
+    DDP: '<strong>"All-In" DDP Audit Warning:</strong> If a DDP quote seems magically cheaper than FOB + real tariffs, the forwarder may be under-declaring customs value—putting your shipment at risk of seizure. Demand official customs entry receipts (e.g. Form 7501).'
+  };
+  $('insiderTip').innerHTML = tips[term];
+}
+['unitPrice','qty','freight','baseDuty','sec301','sellPrice','sellFeePct','chkOrigin','chkSurcharge','chkDest','chkQC','chkBank','chkBuffer'].forEach(id => {
+  $(id).addEventListener('input', calc); $(id).addEventListener('change', calc);
+});
+$('incoterm').addEventListener('change', updateTermDefaults);
+calc();
+</script>
+</body>
+</html>
