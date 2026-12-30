@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shenzhen Hardware &amp; BOM Radar — Issue #01 | FactorySide Hardware</title>
+<meta name="description" content="Issue #01 of Shenzhen Hardware &amp; BOM Radar: Small-batch QDD robotics actuator 1688 pricing, Dongguan CNC &amp; carbon-fiber cost benchmarks, UN38.3 lithium air traps, and Xianyu surplus anti-scam protocol.">
+<style>
+  :root {
+    --bg: #060b14;
+    --bg-elev: #0c1424;
+    --card: #101b30;
+    --border: #1e2f4d;
+    --text: #f1f5f9;
+    --body: #cbd5e1;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --amber: #f59e0b;
+    --amber-soft: #fcd34d;
+    --green: #10b981;
+    --green-soft: #6ee7b7;
+    --red: #f87171;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    background-image:
+      linear-gradient(rgba(34,211,238,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,211,238,0.025) 1px, transparent 1px);
+    background-size: 38px 38px;
+    color: var(--text);
+    line-height: 1.66;
+  }
+  nav.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(6, 11, 20, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 13px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 1.6px;
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+  .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-btn {
+    background: var(--cyan);
+    color: #06101e !important;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-weight: 800 !important;
+  }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 22px 64px; }
+
+  .issue-header {
+    background: linear-gradient(135deg, #0d1a31 0%, #102442 65%, #091325 100%);
+    border: 1.5px solid var(--border);
+    border-top: 4px solid var(--amber);
+    border-radius: 16px;
+    padding: 32px 34px;
+    margin-bottom: 30px;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--amber-soft);
+    margin-bottom: 14px;
+  }
+  .meta-pill {
+    background: rgba(34,211,238,0.12);
+    border: 1px solid rgba(34,211,238,0.35);
+    color: var(--cyan);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .issue-header h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.15;
+    font-weight: 900;
+    letter-spacing: -0.6px;
+    margin-bottom: 12px;
+  }
+  .issue-header p.deck {
+    font-size: 16px;
+    color: var(--body);
+    max-width: 780px;
+    margin-bottom: 18px;
+  }
+  .toc-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc-pills a {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-decoration: none;
+    color: #e2e8f0;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+  .toc-pills a:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .snap-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 760px) { .snap-grid { grid-template-columns: repeat(2, 1fr); } }
+  .snap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 14px 16px;
+  }
+  .snap .sk { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+  .snap .sv { font-family: var(--mono); font-size: 18px; font-weight: 900; color: var(--cyan); }
+  .snap .sn { font-size: 12px; color: var(--body); margin-top: 3px; }
+
+  article.sec {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--cyan);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  article.sec h2 {
+    font-size: 23px;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    color: #ffffff;
+  }
+  article.sec h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--amber-soft);
+    margin: 20px 0 9px;
+  }
+  article.sec p { font-size: 14.8px; color: var(--body); margin-bottom: 13px; }
+  article.sec strong { color: #ffffff; }
+
+  .tbl-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 16px 0 18px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 600px;
+  }
+  th {
+    background: #13233d;
+    color: var(--cyan);
+    text-align: left;
+    padding: 11px 13px;
+    font-family: var(--mono);
+    font-size: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 10px 13px;
+    border-bottom: 1px solid rgba(30,47,77,0.7);
+    color: #e2e8f0;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .mono { font-family: var(--mono); font-weight: 700; }
+  .save { color: var(--green-soft); font-family: var(--mono); font-weight: 800; }
+  .warn { color: var(--amber-soft); font-weight: 700; }
+  .danger { color: var(--red); font-weight: 700; }
+
+  ul.pro-list, ol.pro-list {
+    margin: 10px 0 14px 20px;
+    font-size: 14.5px;
+    color: var(--body);
+  }
+  ul.pro-list li, ol.pro-list li { margin-bottom: 9px; }
+
+  .callout {
+    background: rgba(34,211,238,0.07);
+    border-left: 4px solid var(--cyan);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin-top: 14px;
+    font-size: 13.8px;
+    color: #e0f2fe;
+  }
+  .callout.amber {
+    background: rgba(245,158,11,0.09);
+    border-left-color: var(--amber);
+    color: #fef3c7;
+  }
+  .callout.red {
+    background: rgba(248,113,113,0.08);
+    border-left-color: var(--red);
+    color: #fee2e2;
+  }
+
+  .cta-card {
+    background: linear-gradient(130deg, #0d1f3a 0%, #102b4f 100%);
+    border: 2px solid var(--cyan);
+    border-radius: 15px;
+    padding: 28px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .cta-card h3 { font-size: 21px; font-weight: 900; margin-bottom: 6px; }
+  .cta-card p { font-size: 14.2px; color: var(--body); max-width: 560px; }
+  .cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-c {
+    background: var(--cyan);
+    color: #06101e;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 12px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+  }
+  .btn-a {
+    background: var(--amber);
+    color: #06101e;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 12px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 34px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="nav-inner">
+    <a class="brand" href="./hardware-proxy.html"><span class="dot"></span> SHENZHEN HARDWARE &amp; BOM RADAR</a>
+    <div class="nav-links">
+      <a href="./hardware-proxy.html">← Back to Micro-Sourcing Hub</a>
+      <a href="./hardware-proxy.html#calculator">DHL Cost Calculator</a>
+      <a class="nav-btn" href="https://factoryside.gumroad.com/" target="_blank" rel="noopener">Subscribe ($39/mo)</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="issue-header">
+    <div class="meta-row">
+      <span>ISSUE #01 · 2026–2027 SUPPLY-CHAIN BASELINE · FX ¥7.20/$1.00</span>
+      <span class="meta-pill">FREE PUBLIC SAMPLE ISSUE</span>
+    </div>
+    <h1>Actuator BOM Gaps, Dongguan CNC Reality, UN38.3 Air Traps &amp; Xianyu Surplus Vetting</h1>
+    <p class="deck">Field-verified pricing and sourcing protocols from the Shenzhen–Dongguan–Hong Kong hardware corridor for robotics startups, edge-AI builders, and independent makers.</p>
+    <div class="toc-pills">
+      <a href="#s1">01 · QDD &amp; BLDC Actuators</a>
+      <a href="#s2">02 · Dongguan CNC &amp; Carbon Fiber</a>
+      <a href="#s3">03 · UN38.3 Lithium Air Rules</a>
+      <a href="#s4">04 · Xianyu Surplus Anti-Scam</a>
+    </div>
+  </header>
+
+  <div class="snap-grid">
+    <div class="snap"><div class="sk">QDD Actuator Gap</div><div class="sv">2.4× – 2.8×</div><div class="sn">1688 OEM vs. Western dist.</div></div>
+    <div class="snap"><div class="sk">Dongguan 6061 CNC</div><div class="sv">$28.50 / pc</div><div class="sn">5-pc proto w/ Type II anodize</div></div>
+    <div class="snap"><div class="sk">Air Battery Ceiling</div><div class="sv">100 Wh</div><div class="sn">Section II PI967 sweet spot</div></div>
+    <div class="snap"><div class="sk">Xianyu Escrow Trap</div><div class="sv">7–10 Days</div><div class="sn">Auto-release before DHL lands</div></div>
+  </div>
+
+  <article id="s1" class="sec">
+    <div class="sec-num">SECTION 01 · ROBOTICS MOTION &amp; DRIVES</div>
+    <h2>Small-Batch BLDC &amp; Quasi-Direct-Drive (QDD) Actuators: 1688 Factory-Gate vs. Western Markups</h2>
+    <p>Integrated actuators typically consume <strong>45% to 65% of an early humanoid, quadruped, or desktop arm prototype BOM</strong>. Buying 4–12 units from Western resellers burns $2,500–$6,000 before kinematics even run. Domestic Chinese factory storefronts on 1688 (Shenzhen, Suzhou, Hangzhou, Dongguan) sell the exact same mechanical tier—outer-rotor BLDC + 6:1 to 10:1 planetary reducer + dual magnetic encoder + integrated CAN-FD FOC driver—at MOQ 1–4 pcs with steep savings:</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Actuator Class</th>
+            <th>Core Specs (24V–48V)</th>
+            <th>1688 Factory-Gate (1–10 pcs)</th>
+            <th>Western Reseller</th>
+            <th>Direct Delta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Compact QDD (6:1)</strong></td>
+            <td>9–15 Nm peak, ~320g, MIT/CAN-FD</td>
+            <td class="mono">¥480–¥690 ($67–$96)</td>
+            <td class="mono">$195–$265</td>
+            <td class="save">Save ~$145/ea</td>
+          </tr>
+          <tr>
+            <td><strong>Quadruped Mid QDD (8:1–9:1)</strong></td>
+            <td>25–42 Nm peak, ~540g, dual encoder</td>
+            <td class="mono">¥820–¥1,250 ($114–$174)</td>
+            <td class="mono">$320–$480</td>
+            <td class="save">Save ~$250/ea</td>
+          </tr>
+          <tr>
+            <td><strong>Heavy Joint QDD (10:1–12:1)</strong></td>
+            <td>60–90 Nm peak, ~850g, 48V bus</td>
+            <td class="mono">¥1,350–¥1,680 ($188–$233)</td>
+            <td class="mono">$490–$650</td>
+            <td class="save">Save ~$350/ea</td>
+          </tr>
+          <tr>
+            <td><strong>Frameless Motor + FOC PCB</strong></td>
+            <td>Stator/rotor kit + 40A CAN driver</td>
+            <td class="mono">¥260–¥440 ($36–$61)</td>
+            <td class="mono">$125–$190</td>
+            <td class="save">Save ~$105/ea</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Engineering Traps to Verify Before Paying</h3>
+    <ul class="pro-list">
+      <li><strong>Backlash Spec Inflation:</strong> Sub-¥450 clones claim ≤10 arcmin but hit 25–40 arcmin under reversing loads due to sintered powder-metal sun gears. Confirm <strong>20CrMnTi hardened cut steel gears</strong> in writing.</li>
+      <li><strong>CAN-FD &amp; Protocol Lock-In:</strong> Confirm whether firmware supports standard MIT Cheetah protocol and request the English/Chinese CAN DBC register map before ordering—avoid locked Chinese-only Windows configurators.</li>
+      <li><strong>Dual vs. Single Encoder:</strong> Single-encoder modules lose absolute zero on reboot. Confirm dual encoders if your robot requires homing-free startup.</li>
+    </ul>
+    <div class="callout">
+      <strong>Shenzhen Bench QC Standard:</strong> Before international DHL dispatch, verify phase resistance symmetry, power up on a current-limited 24V/48V supply, record a live CAN ping + zero-return step clip, and verify mounting bolt circle &amp; shaft OD with a digital caliper.
+    </div>
+  </article>
+
+  <article id="s2" class="sec">
+    <div class="sec-num">SECTION 02 · MECHANICAL PROTOTYPING</div>
+    <h2>Dongguan &amp; Shenzhen CNC Aluminum (6061/7075) &amp; Carbon-Fiber Cost Benchmarks</h2>
+    <p>Machining clusters in <strong>Chang'an, Dalang, and Humen (Dongguan)</strong> alongside <strong>Bao'an (Shenzhen)</strong> run high-mix 3-axis and 5-axis cells built for 1–50 unit batches. Sourcing directly in RMB eliminates the 2.5×–3.5× overhead of Western instant-quote portals.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Part Archetype</th>
+            <th>Material &amp; Finish</th>
+            <th>1 pc</th>
+            <th>5 pcs (ea)</th>
+            <th>20 pcs (ea)</th>
+            <th>Western Quote (5 pcs)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Edge-AI Housing</strong> (120×80×35mm)</td>
+            <td>6061-T6, Bead Blast + Black Type II</td>
+            <td class="mono">¥340 ($47)</td>
+            <td class="mono">¥205 ($28.50)</td>
+            <td class="mono">¥138 ($19.20)</td>
+            <td class="mono warn">$85–$125/ea</td>
+          </tr>
+          <tr>
+            <td><strong>5-Axis Joint Bracket</strong> (95×65×42mm)</td>
+            <td>7075-T6, H7 Bores, Clear Anodize</td>
+            <td class="mono">¥620 ($86)</td>
+            <td class="mono">¥380 ($52.80)</td>
+            <td class="mono">¥255 ($35.40)</td>
+            <td class="mono warn">$165–$240/ea</td>
+          </tr>
+          <tr>
+            <td><strong>Structural Plate</strong> (240×160×2.5mm)</td>
+            <td>Full 3K Twill Carbon (T300 Matte)</td>
+            <td class="mono">¥135 ($18.80)</td>
+            <td class="mono">¥82 ($11.40)</td>
+            <td class="mono">¥56 ($7.80)</td>
+            <td class="mono warn">$36–$58/ea</td>
+          </tr>
+          <tr>
+            <td><strong>Compact Coldplate</strong> (100×100×18mm)</td>
+            <td>6061-T6 Fin Array, Raw / Clear</td>
+            <td class="mono">¥280 ($39)</td>
+            <td class="mono">¥165 ($22.90)</td>
+            <td class="mono">¥108 ($15.00)</td>
+            <td class="mono warn">$72–$110/ea</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5 DFM Moves That Cut Dongguan CNC Quotes by 35%–50%</h3>
+    <ul class="pro-list">
+      <li><strong>Flag Tight Tolerances Selectively:</strong> Leave the title block at <code>ISO 2768-m (±0.1mm)</code> and call out <code>±0.015mm / H7</code> strictly on bearing bores, dowel pins, and optical datums.</li>
+      <li><strong>Respect Anodize Tank Minimums (¥150–¥300/color):</strong> Mixing 3 colors in a 5-piece prototype triggers 3 tank minimums. Consolidate all prototype parts into one finish (e.g., #120 Bead Blast + Matte Black Type II).</li>
+      <li><strong>Internal Corner Radii:</strong> Keep vertical pocket radii ≥ <code>R2.0mm</code> on pockets deeper than 15mm to avoid tiny end-mill cycle-time penalties.</li>
+      <li><strong>Stick to Metric Threads:</strong> M2–M5 metric taps and inserts are universal; UNC imperial threads cause unnecessary tooling delays.</li>
+      <li><strong>Beware Fiberglass-Core "Carbon":</strong> Sub-¥35 plates often hide black FR4 inside outer 3K skins. Always demand a macro photo of a freshly milled edge confirming uniform full carbon (<code>全碳</code>).</li>
+    </ul>
+  </article>
+
+  <article id="s3" class="sec">
+    <div class="sec-num">SECTION 03 · AIR FREIGHT COMPLIANCE</div>
+    <h2>Lithium Battery Air-Shipping Traps: UN38.3, MSDS, 100 Wh Ceiling &amp; PI965–PI967</h2>
+    <p>An unverified lithium pack caught at the Shenzhen/Hong Kong DHL X-ray triggers a <strong>$200–$350 DG rejection/return fee</strong> and blows up demo schedules. Understand which IATA Packing Instruction governs your shipment before consolidating:</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Configuration</th>
+            <th>IATA Rule</th>
+            <th>Key Limit &amp; Paperwork</th>
+            <th>Air Friction &amp; Surcharge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Loose Li-ion Packs / Cells</strong></td>
+            <td class="mono">PI965 (IA/IB)</td>
+            <td>≤30% SoC, Cargo Aircraft Only, strict UN38.3 + MSDS</td>
+            <td class="danger">High (+$55–$140 HK DG, 7–11d)</td>
+          </tr>
+          <tr>
+            <td><strong>Packed WITH Equipment</strong></td>
+            <td class="mono">PI966 (Sec II)</td>
+            <td>Pack ≤100 Wh, max 2 packs, anti-short inner pack + 1.2m drop test</td>
+            <td class="warn">Moderate (+$25–$45 HK line)</td>
+          </tr>
+          <tr>
+            <td><strong>Contained IN Equipment</strong></td>
+            <td class="mono">PI967 (Sec II)</td>
+            <td>Pack ≤100 Wh, guarded power switch, UN38.3 summary on file</td>
+            <td class="save">Lowest (+$15–$25 std DHL)</td>
+          </tr>
+          <tr>
+            <td><strong>Large Packs (&gt;100–300 Wh)</strong></td>
+            <td class="mono">Section I DG</td>
+            <td>Full Class 9 DG declaration, UN carton, certified DG agent</td>
+            <td class="danger">Expensive ($180–$350+ flat)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout amber">
+      <strong>Field Workaround for Robotics Packs &gt; 100 Wh:</strong> Never pay $250+ in DG air fees to ship 1–2 loose 6S/12S custom packs from China. Ship your chassis, actuators, custom BMS, nickel busbars, and battery enclosure cleanly via 3–5 day standard DHL Express, and buy UL/UN38.3-certified 21700 cells locally in the US/EU. Also beware Photoshopped Taobao UN38.3 PDFs—always verify the accredited lab ID (CTI / Pony / SGS / MCM), exact model number, voltage, and Wh match.
+    </div>
+  </article>
+
+  <article id="s4" class="sec">
+    <div class="sec-num">SECTION 04 · SECONDARY MARKET FORENSICS</div>
+    <h2>How to Verify Xianyu (闲鱼) &amp; 1688 Engineering Surplus Without Getting Burnt</h2>
+    <p>Shenzhen R&amp;D engineers regularly clear excess lab hardware on <strong>Xianyu</strong>—Livox/RoboSense LiDARs, Nvidia Jetson Orin carrier kits, GigE cameras, harmonic drives, and unopened IC reels—at <strong>35%–65% below retail</strong>. Run this 5-point filter every time to avoid Huaqiangbei refurbishers:</p>
+
+    <ol class="pro-list">
+      <li><strong>Sesame Credit &amp; Seller Profile Forensics:</strong> Require <code>芝麻信用极好</code> (Excellent) and inspect past listings. Genuine engineers sell eclectic personal gear + 1–3 lab items; refurb flippers list 30+ identical sensors with catalog shots.</li>
+      <li><strong>Single-Take Video Before Payment:</strong> Demand one uncut 30–45s clip showing a handwritten date/code next to the hardware, a close-up of the serial number label, and live power-on telemetry (<code>dmesg</code>, CAN ping, or live LiDAR point cloud).</li>
+      <li><strong>Check for Black-Topped / Remarked Silicon:</strong> Inspect macro photos for sanded matte resin over IC markings, crooked pin-1 dots, BGA flux halos, or re-tinned leads sold as "factory new."</li>
+      <li><strong>Beat the 7–10 Day Escrow Auto-Confirm Trap:</strong> Xianyu automatically releases your payment 7–10 days after domestic shipment. If you blindly forward packages abroad before testing, escrow closes while your parcel is still in transit—leaving zero recourse.</li>
+      <li><strong>Know When to Skip Surplus:</strong> Never use Xianyu for safety-critical BMS ICs, medical/aviation hardware, or mass-production BOMs needing factory lot traceability.</li>
+    </ol>
+
+    <div class="callout red">
+      <strong>Golden Rule:</strong> Route every Xianyu order to a local Shenzhen bench first. Verify serial match + live power-on within 48 hours of domestic arrival—dispute bad units instantly inside China before paying a dollar for international DHL freight.
+    </div>
+  </article>
+
+  <div class="cta-card">
+    <div>
+      <h3>Want This Intel Bi-Weekly — Or Need Us to Source Your BOM?</h3>
+      <p>Model your exact Shenzhen landed cost with our interactive DHL calculator, book a 48h $95 Sourcing Sprint, or subscribe to Shenzhen Hardware &amp; BOM Radar ($39/mo).</p>
+    </div>
+    <div class="cta-btns">
+      <a class="btn-c" href="./hardware-proxy.html#calculator">Open Landed Cost Calculator</a>
+      <a class="btn-a" href="https://factoryside.gumroad.com/" target="_blank" rel="noopener">Subscribe ($39/mo) →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>FACTORYSIDE HARDWARE</strong> · Issue #01 · <a href="./hardware-proxy.html">Micro-Sourcing &amp; QC Hub</a> · <a href="https://www.fiverr.com/max686868" target="_blank" rel="noopener">Book via Fiverr Escrow</a></p>
+  </footer>
+</div>
+
+</body>
+</html>
